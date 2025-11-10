@@ -112,7 +112,7 @@ export const paymentController = async (req, res) => {
 
     const session = await Stripe.checkout.sessions.create(params);
 
-    return res.status(200).json({ url: session.url });
+    return res.status(200).json({ url: session.url, data: params });
   } catch (error) {
     return res.status(500).json({
       success: false,

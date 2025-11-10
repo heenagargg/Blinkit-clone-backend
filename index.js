@@ -13,6 +13,7 @@ import productRouter from "./routes/productRoutes.js";
 import cartRouter from "./routes/cartRoutes.js";
 import addressRouter from "./routes/addressRoute.js";
 import orderRouter from "./routes/orderRoute.js";
+import path from "path";
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use(
   })
 );
 app.use(express.json());
+app.use(express.static(path.join(process.cwd(), "src")));
 app.use(cookieParser());
 // app.use(morgan())
 app.use(
